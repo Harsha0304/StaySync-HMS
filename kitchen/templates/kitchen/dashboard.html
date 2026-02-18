@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Kitchen Dashboard</h2>
+
+<table class="table table-striped mt-4">
+    <thead class="table-dark">
+        <tr>
+            <th>Order ID</th>
+            <th>Room</th>
+            <th>Status</th>
+            <th>Items</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>#{{ order.id }}</td>
+            <td>{{ order.booking.room.room_number }}</td>
+            <td>{{ order.status }}</td>
+            <td>
+                <ul>
+                    {% for item in order.items.all %}
+                        <li>{{ item.menu_item.name }} ({{ item.quantity }})</li>
+                    {% endfor %}
+                </ul>
+            </td>
+            <td>
+                <a href="/update-order/{{ order.id }}/" class="btn btn-primary btn-sm">
+                    Update
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="text-center">No active orders</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

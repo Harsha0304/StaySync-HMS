@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Reception Dashboard</h2>
+
+<div class="row">
+
+    <div class="col-md-4">
+        <div class="card shadow p-4 text-center">
+            <h5>Active Bookings</h5>
+            <h3>{{ active_bookings|length }}</h3>
+        </div>
+    </div>
+
+</div>
+
+<hr>
+
+<h4 class="mt-4">Active Bookings</h4>
+
+<table class="table table-bordered table-striped mt-3">
+    <thead class="table-dark">
+        <tr>
+            <th>Customer</th>
+            <th>Room</th>
+            <th>Check-In</th>
+            <th>Check-Out</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for booking in active_bookings %}
+        <tr>
+            <td>{{ booking.customer.full_name }}</td>
+            <td>{{ booking.room.room_number }}</td>
+            <td>{{ booking.check_in }}</td>
+            <td>{{ booking.check_out }}</td>
+            <td>
+                <a href="/checkout/{{ booking.id }}/" class="btn btn-danger btn-sm">
+                    Checkout
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="text-center">No active bookings</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
